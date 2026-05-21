@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Open Letter</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+        }
+
+        .card{
+            text-align:center;
+            z-index:2;
+        }
+
+        button{
+            padding:15px 25px;
+            font-size:18px;
+            border:none;
+            border-radius:12px;
+            background:white;
+            color:#ff4d6d;
+            cursor:pointer;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:scale(1.05);
+        }
+
+        .letter{
+            display:none;
+            margin-top:20px;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            width:340px;
+            color:#333;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            text-align:left;
+            animation: pop 0.5s ease;
+            white-space: pre-line;
+        }
+
+        @keyframes pop{
+            from{transform:scale(0.5); opacity:0;}
+            to{transform:scale(1); opacity:1;}
+        }
+
+        .title{
+            font-size:20px;
+            font-weight:bold;
+            margin-bottom:10px;
+            color:#ff4d6d;
+        }
+
+        .confetti{
+            position:absolute;
+            width:10px;
+            height:10px;
+            background:red;
+            top:-10px;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall{
+            to{
+                transform:translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <button onclick="openLetter()">💌 Open this!</button>
+
+    <div class="letter" id="letter">
+        <div class="title">🎉 Happy Birthday! 🎂</div>
+        <p id="text"></p>
+    </div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+function openLetter(){
+
+    document.getElementById("letter").style.display = "block";
+
+    let music = document.getElementById("music");
+    music.play().catch(()=>{});
+
+    let message = `Happy Birthday! 🎉
+
+I hope your special day is filled with joy, laughter, peace, and unforgettable memories. You deserve all the happiness, success, and good things in life, not just today but always. I hope this year brings you closer to your dreams and gives you more reasons to smile every single day.
+
+Even though we only talked for a short time (a week or so 😂), you already became someone special to me in your own simple way. I really enjoyed every conversation we had and even the times we played ML together. Those moments were simple, but they were honestly something I looked forward to. It’s rare to meet someone so chill, easy to talk to, and fun to be with even in a short span of time, so I’m really glad I got to meet you.
+
+I appreciate the time and conversations we shared, kahit sandali lang. Somehow, even short interactions like that can leave a lasting impression, and I guess you’re one of those people for me. I don’t really know how things are in your life right now, but I genuinely hope you’re doing well, surrounded by good people, and living days that make you happy and at peace.
+
+Even if we don’t talk as much anymore, I still find myself wishing you the best. Maybe it’s just one of those things where someone crosses your path for a short time but still leaves something meaningful behind. I hope you never forget how valuable you are and how much you deserve good things in life.
+
+Enjoy your birthday to the fullest—eat well, rest well, and celebrate big. I hope today makes you feel appreciated, loved, and remembered. You deserve that and more. ❤️🎂`;
+
+    let i = 0;
+    document.getElementById("text").innerHTML = "";
+
+    function typeWriter(){
+        if(i < message.length){
+            document.getElementById("text").innerHTML += message.charAt(i);
+            i++;
+            setTimeout(typeWriter, 25);
+        }
+    }
+
+    typeWriter();
+
+    for(let j=0;j<30;j++){
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+    }
+}
+
+function randomColor(){
+    const colors = ["#ff4d6d","#ffd166","#06d6a0","#4cc9f0","#f72585","#7209b7"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
